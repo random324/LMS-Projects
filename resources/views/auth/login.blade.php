@@ -70,15 +70,6 @@
                 </button>
             </form>
         </div>
-
-        <!-- REFERENSI AKUN UJI COBA (SEEDER) -->
-        <div style="background: #ffffff; border: 1px dashed var(--primary-border); border-radius: 12px; padding: 14px 16px; font-size: 12px; color: var(--text-muted);">
-            <strong style="color: var(--primary-hover); display: block; margin-bottom: 6px;">Akun Simulasi Seeder (Untuk Pengujian):</strong>
-            <div>&bull; <strong>Admin:</strong> <code>ADM001</code> / <code>admin123</code></div>
-            <div>&bull; <strong>Dosen:</strong> <code>0011058801</code> / <code>dosen123</code></div>
-            <div>&bull; <strong>Mahasiswa:</strong> <code>202501001</code> / <code>mhs123</code></div>
-            <div>&bull; <strong>Uji Reset Password Awal:</strong> <code>202501002</code> / <code>mhs123</code></div>
-        </div>
     </div>
 </div>
 @endsection

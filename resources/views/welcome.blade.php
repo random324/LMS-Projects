@@ -36,25 +36,6 @@
                 @endauth
             </div>
         </div>
-
-        <!-- PANEL INFO STATUS SISTEM -->
-        <div style="width: 330px; max-width: 100%; background: var(--primary-soft); border: 1.5px solid var(--primary-border); border-radius: 8px; padding: 24px;">
-            <div style="font-size: 12px; font-weight: 700; color: var(--primary-hover); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px;">
-                Status Layanan Portal
-            </div>
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <span style="font-weight: 600;">Tahun Akademik</span>
-                <span class="badge badge-blue">2026/2027 Ganjil</span>
-            </div>
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <span style="font-weight: 600;">Autentikasi</span>
-                <span class="badge badge-green">Multi-Role Aktif</span>
-            </div>
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <span style="font-weight: 600;">Presensi Digital</span>
-                <span class="badge badge-blue">Terkunci &amp; Tervalidasi</span>
-            </div>
-        </div>
     </div>
 
     <!-- 3 KARTU ROLE UTAMA -->
