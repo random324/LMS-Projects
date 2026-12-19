@@ -10,7 +10,7 @@
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/lms.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lms.css') }}?v={{ filemtime(public_path('css/lms.css')) }}">
 </head>
 <body>
 
@@ -90,6 +90,13 @@
                                         Monitoring Kehadiran
                                     </a>
                                 </li>
+
+                                <li>
+                                    <a href="{{ route('admin.akademik.kelas') }}" class="nav-sublink {{ request()->routeIs('admin.akademik.kelas*') ? 'active' : '' }}">
+                                        Manajemen Kelas
+                                    </a>
+                                </li>
+
                             </ul>
                         </li>
                     @elseif(Auth::user()->role === 'dosen')

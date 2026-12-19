@@ -37,7 +37,8 @@
     <div class="stat-card">
         <div style="color: var(--text-muted); font-size: 12px; font-weight: 700;">KELAS PERKULIAHAN</div>
         <div class="stat-value">{{ $totalKelas }}</div>
-        <span style="color: var(--text-muted); font-size: 13px;">Semester Aktif</span>
+        <a href="{{ route('admin.akademik.kelas') }}" style="color: var(--primary-hover); font-size: 13px; font-weight: 600;">Kelola Kelas &rarr;</a>
+
     </div>
 </div>
 

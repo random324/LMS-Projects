@@ -45,6 +45,10 @@ Route::middleware(['auth', 'force.password'])->group(function () {
         Route::put('/dosen/{id}', [AdminController::class, 'updateDosen'])->name('dosen.update');
         Route::delete('/dosen/{id}', [AdminController::class, 'destroyDosen'])->name('dosen.destroy');
 
+        // Master Bidang Keahlian (Tambah & Hapus)
+        Route::post('/bidang-keahlian', [AdminController::class, 'storeBidang'])->name('bidang.store');
+        Route::delete('/bidang-keahlian/{id}', [AdminController::class, 'destroyBidang'])->name('bidang.destroy');
+
         // Redirect cadangan jika mengakses /admin/akademik langsung
         Route::get('/akademik', fn () => redirect()->route('admin.akademik.matakuliah'))->name('akademik');
 
@@ -52,7 +56,14 @@ Route::middleware(['auth', 'force.password'])->group(function () {
         Route::prefix('akademik')->name('akademik.')->group(function () {
             Route::get('/mata-kuliah', [AdminController::class, 'mataKuliah'])->name('matakuliah');
             Route::post('/mata-kuliah', [AdminController::class, 'storeMataKuliah'])->name('matakuliah.store');
+            Route::put('/mata-kuliah/{id}', [AdminController::class, 'updateMataKuliah'])->name('matakuliah.update');
             Route::delete('/mata-kuliah/{id}', [AdminController::class, 'destroyMataKuliah'])->name('matakuliah.destroy');
+
+            Route::get('/kelas', [AdminController::class, 'kelas'])->name('kelas');
+            Route::patch('/kelas/toggle-semua', [AdminController::class, 'toggleSemuaKelas'])->name('kelas.toggle-semua');
+            Route::post('/kelas', [AdminController::class, 'storeKelas'])->name('kelas.store');
+            Route::put('/kelas/{id}', [AdminController::class, 'updateKelas'])->name('kelas.update');
+            Route::delete('/kelas/{id}', [AdminController::class, 'destroyKelas'])->name('kelas.destroy');
 
             Route::get('/revisi-presensi', [AdminController::class, 'revisiPresensi'])->name('revisi');
             Route::put('/revisi-presensi/{id}', [AdminController::class, 'prosesRevisi'])->name('revisi.proses');

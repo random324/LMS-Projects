@@ -18,6 +18,7 @@ class User extends Authenticatable
         'password',
         'role',
         'must_change_password',
+        'bidang_keahlian',
     ];
 
     protected $hidden = [

@@ -9,11 +9,22 @@ class Kelas extends Model
     protected $table = 'kelas';
 
     protected $fillable = [
-        'mata_kuliah_id',
-        'dosen_id',
-        'nama_kelas',
-        'kode_gabung',
-        'tahun_ajaran',
+    'mata_kuliah_id',
+    'dosen_id',
+    'nama_kelas',
+    'kode_gabung',
+    'tahun_ajaran',
+    'hari',
+    'jam_mulai',
+    'jam_berakhir',
+    'maks_mahasiswa',
+    'dibuka_untuk_mahasiswa',
+    ];
+
+
+    protected $casts = [
+        'maks_mahasiswa' => 'integer',
+        'dibuka_untuk_mahasiswa' => 'boolean',
     ];
 
     public function mataKuliah()

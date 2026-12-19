@@ -108,44 +108,32 @@
                                 <span class="badge badge-green">Aktif</span>
                             @endif
                         </td>
-                        <td>
-                            <div class="row-action-wrapper">
-                                <form id="edit-form-mhs-{{ $mhs->id }}" class="inline-edit-form" action="{{ route('admin.mahasiswa.update', $mhs->id) }}" method="POST" hidden>
+                        <td class="col-aksi">
+                            <div class="action-buttons-row">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline btn-action"
+                                    data-action="{{ route('admin.mahasiswa.update', $mhs->id) }}"
+                                    data-nim="{{ $mhs->nomor_induk }}"
+                                    data-name="{{ $mhs->name }}"
+                                    data-prodi="{{ $mhs->prodi }}"
+                                    data-email="{{ $mhs->email ?? '' }}"
+                                    onclick="bukaModalEditMahasiswa(this)"
+                                >Edit</button>
+
+                                <form
+                                    action="{{ route('admin.mahasiswa.destroy', $mhs->id) }}"
+                                    method="POST"
+                                    data-confirm="Hapus data mahasiswa {{ $mhs->name }}?"
+                                    onsubmit="return confirm(this.dataset.confirm)"
+                                >
                                     @csrf
-                                    @method('PUT')
-                                    <div class="form-group">
-                                        <label class="form-label">NIM</label>
-                                        <input type="text" name="nomor_induk" class="form-control" value="{{ $mhs->nomor_induk }}" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Nama</label>
-                                        <input type="text" name="name" class="form-control" value="{{ $mhs->name }}" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Prodi</label>
-                                        <input type="text" name="prodi" class="form-control" value="{{ $mhs->prodi }}" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Email</label>
-                                        <input type="email" name="email" class="form-control" value="{{ $mhs->email }}">
-                                    </div>
-                                    <label style="display: flex; gap: 6px; font-size: 12px; margin-bottom: 10px;">
-                                        <input type="checkbox" name="reset_password" value="1"> Reset password ke <code>mhs123</code>
-                                    </label>
-                                    <button type="submit" class="btn btn-primary btn-sm">Simpan Perubahan</button>
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-action">Hapus</button>
                                 </form>
-
-                                <div class="action-buttons-row">
-                                    <button type="button" class="btn btn-outline btn-action" onclick="toggleEditForm('edit-form-mhs-{{ $mhs->id }}', this)">Edit</button>
-
-                                    <form action="{{ route('admin.mahasiswa.destroy', $mhs->id) }}" method="POST" onsubmit="return confirm('Hapus data mahasiswa {{ $mhs->name }}?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-action">Hapus</button>
-                                    </form>
-                                </div>
                             </div>
                         </td>
+
                     </tr>
                 @empty
                     <tr>
@@ -216,4 +204,75 @@
             @endif
         </div>
     @endif
-</div>@endsection
+</div>
+<!-- MODAL EDIT MAHASISWA -->
+<div id="modal-edit-mahasiswa" class="modal-overlay no-print" hidden onclick="if(event.target === this) tutupModalEditMahasiswa()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-edit-mahasiswa-title">
+        <div class="modal-header">
+            <h3 id="modal-edit-mahasiswa-title" class="modal-title">Edit Data Mahasiswa</h3>
+            <button type="button" class="modal-close" onclick="tutupModalEditMahasiswa()" aria-label="Tutup">&times;</button>
+        </div>
+
+        <form id="form-edit-mahasiswa" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="modal-body modal-form-grid">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="edit_mhs_nim" class="form-label">NIM</label>
+                    <input type="text" id="edit_mhs_nim" name="nomor_induk" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="edit_mhs_name" class="form-label">Nama Lengkap</label>
+                    <input type="text" id="edit_mhs_name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="edit_mhs_prodi" class="form-label">Program Studi</label>
+                    <input type="text" id="edit_mhs_prodi" name="prodi" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="edit_mhs_email" class="form-label">Email Kampus</label>
+                    <input type="email" id="edit_mhs_email" name="email" class="form-control" placeholder="Opsional">
+                </div>
+                <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                    <label for="edit_mhs_reset_password" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                        <input type="checkbox" id="edit_mhs_reset_password" name="reset_password" value="1">
+                        <span>Reset password ke <code>mhs123</code> (wajib ganti saat login berikutnya)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="tutupModalEditMahasiswa()">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const modalEditMahasiswa = document.getElementById('modal-edit-mahasiswa');
+    const formEditMahasiswa = document.getElementById('form-edit-mahasiswa');
+
+    function bukaModalEditMahasiswa(btn) {
+        formEditMahasiswa.action = btn.dataset.action;
+        document.getElementById('edit_mhs_nim').value = btn.dataset.nim || '';
+        document.getElementById('edit_mhs_name').value = btn.dataset.name || '';
+        document.getElementById('edit_mhs_prodi').value = btn.dataset.prodi || '';
+        document.getElementById('edit_mhs_email').value = btn.dataset.email || '';
+        document.getElementById('edit_mhs_reset_password').checked = false;
+        modalEditMahasiswa.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function tutupModalEditMahasiswa() {
+        modalEditMahasiswa.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modalEditMahasiswa.hasAttribute('hidden')) {
+            tutupModalEditMahasiswa();
+        }
+    });
+</script>
+@endsection
