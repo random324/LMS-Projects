@@ -121,6 +121,16 @@
                                 Dashboard &amp; Kelas Kuliah
                             </a>
                         </li>
+                        <li>
+                            <a href="{{ route('mahasiswa.tugas') }}" class="nav-link {{ request()->routeIs('mahasiswa.tugas*') ? 'active' : '' }}">
+                                Tugas Saya
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('mahasiswa.presensi') }}" class="nav-link {{ request()->routeIs('mahasiswa.presensi*') ? 'active' : '' }}">
+                                Presensi &amp; Rekap
+                            </a>
+                        </li>
                     @endif
                 </ul>
             </div>

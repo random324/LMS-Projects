@@ -20,9 +20,16 @@ class ProfilController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'current_password' => ['required', 'current_password'],
+            'password'         => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'current_password.required'         => 'Password saat ini wajib diisi.',
+            'current_password.current_password' => 'Password saat ini salah. Silakan periksa kembali.',
+            'password.required'                 => 'Password baru wajib diisi.',
+            'password.min'                      => 'Password baru minimal 6 karakter.',
+            'password.confirmed'                => 'Konfirmasi password baru tidak cocok.',
         ]);
+
 
         $user->update($validated);
 
